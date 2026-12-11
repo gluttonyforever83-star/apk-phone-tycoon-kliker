@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Phone Tycoon — кликер</title>
+<meta name="claude:search" content="Кликер-игра про телефоны: монета для кликов, магазин реальных смартфонов по редкости, б/у рынок с дефектами, износ и поломки, улучшения, аккаунты с паролем и таблица лидеров.">
+<style>
+:root{--bg:#fff;--c:#f0f2f5;--tx:#111;--mu:#888;--ac:#2f6fed;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f11;--c:#1d1e22;--tx:#eee;--mu:#999;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f11;--c:#1d1e22;--tx:#eee;--mu:#999;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif}
+button{font:inherit;touch-action:manipulation;cursor:pointer}
+input{font:inherit;width:100%;padding:12px;border-radius:12px;border:0;background:var(--c);color:var(--tx);margin-top:8px}
+.w{max-width:560px;margin:0 auto;padding:16px 16px 100px}
+.hd{display:flex;justify-content:space-between;align-items:center}h2{margin:8px 0}
+.bal{border:1.5px solid var(--c);border-radius:20px;padding:6px 14px;color:var(--mu)}.bal b{color:var(--tx)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.g>div{min-width:0}
+.ph{border-radius:20px;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pb{width:64px;height:116px;border-radius:15px;border:3px solid #111;position:relative;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.pb.fold{width:100px}.pb.tri{width:120px;height:96px}.pb.old{width:50px;height:104px;border-radius:20px}
+.ln{position:absolute;top:0;bottom:0;width:3px;background:#111}
+.cam{position:absolute;top:8px;left:8px}
+.sq{width:28px;height:28px;border-radius:9px;background:rgba(0,0,0,.45)}
+.sq:before,.sq:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#111;border:1px solid #777;top:3px;left:3px}.sq:after{top:14px;left:14px}
+.v3{width:12px;height:12px;border-radius:50%;background:#111;border:2px solid #777}
+.band{left:0;right:0;top:22px;height:14px;background:#111}
+.scr{width:32px;height:26px;top:14px;left:9px;background:#9c9;border-radius:4px;border:2px solid #111}
+.str{position:absolute;inset:0;border-radius:12px;background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(200,50,255,.6) 8px 10px,transparent 10px 15px,rgba(0,255,255,.7) 15px 16px)}
+.pr{font-size:19px;font-weight:800;margin-top:8px}.nm{font-size:14px}.rt{font-size:13px;font-weight:600}.sm{font-size:12px;color:var(--mu)}
+.btn{width:100%;margin-top:6px;border:0;border-radius:12px;padding:10px;background:var(--c);color:var(--tx);font-weight:700}
+.btn:disabled{opacity:.4}.btn.pri{background:var(--ac);color:#fff}.btn.sm2{width:auto;padding:9px 14px;margin:0}
+.card{background:var(--c);border-radius:22px;padding:16px;margin:12px 0}
+.row{display:flex;align-items:center;gap:10px}.row>.f{flex:1}
+.coin{display:block;margin:30px auto;width:210px;height:210px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffe57a,#f5c21b 60%,#e0a800);box-shadow:0 0 40px rgba(245,194,27,.5);font-size:90px;font-weight:900;color:#a77d10;transition:transform .06s}
+.coin.p{transform:scale(.93)}
+.bar{height:8px;background:rgba(128,128,128,.2);border-radius:4px;margin-top:6px}.bar i{display:block;height:100%;border-radius:4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--c);display:flex;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;background:none;color:var(--mu);font-size:11px;padding:6px 4px;border-radius:14px;flex:1}
+nav button b{display:block;font-size:19px}nav .on{background:rgba(47,111,237,.13);color:var(--ac)}
+#t{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:8px 14px;border-radius:12px;display:none;z-index:9;white-space:nowrap}
+.c{text-align:center;color:var(--mu)}.me{outline:2px solid var(--ac)}
+</style></head><body><div class="w" id="app"></div><div id="t"></div><nav id="nav"></nav>
+<script>
+var R={u:["Ультралегендарный","#e0245e","#ffe4ec"],l:["Легендарный","#e0a000","#fff4d6"],e:["Эпический","#8b44e0","#f1e6ff"],r:["Редкий","#2f6fed","#e3edff"],o:["Обычный","#888","#eceef1"]};
+var P=[["Huawei Mate XT",300000,1200,"u","#3a2a22","tri","sq"],["Samsung Galaxy Z Fold 5",160000,650,"u","#c9c3e6","fold","v3"],["iPhone 15 Pro",90000,380,"l","#8a8d8f","bar","sq"],["Samsung Galaxy S22 Ultra",50000,220,"l","#6b2737","bar","v3"],["Google Pixel 7",25000,110,"e","#e8e6df","bar","band"],["iPhone 11",12000,55,"e","#bfe3c3","bar","sq"],["Samsung Galaxy A52",5000,25,"r","#7ab8e8","bar","v3"],["Xiaomi Redmi 9A",1500,8,"o","#3c5a8c","bar","sq"],["Nokia 3310",300,2,"o","#2d4a7a","old","scr"]];
+var U=[["cl","Сила клика","+1 ₽ за клик",50,1.5,99],["auto","Автокликер","+1 клик в секунду",400,1.7,50],["mult","Бизнес-план","+10% к доходу телефонов",2000,1.9,20],["dur","Защитные чехлы","−10% к скорости износа",1500,2,5],["rep","Свой сервис","−10% к цене ремонта",1000,2,5],["luck","Диагностика","−15% к шансу поломки",3000,2.2,5]];
+var DEF=["полоски на экране","разбитое стекло","выгорание экрана","потёртый корпус"],BRK=["умер аккумулятор","отвал процессора","сгорел контроллер питания","отвал модема"];
+var T=[["shop","🏪","Магазин"],["used","♻️","Б/у"],["mine","💼","Мои"],["click","👆","Кликер"],["top","🏆","Топ"],["acc","👤","Аккаунт"]];
+var A={},me=null,S=null,tab="shop",tk=0,mem=false;
+function ld(){try{A=JSON.parse(localStorage.getItem("ptyc_acc")||"{}");me=localStorage.getItem("ptyc_me")}catch(e){mem=true}if(me&&A[me])S=A[me].s;else me=null}
+function sv(){if(!me)return;A[me].s=S;if(mem)return;try{localStorage.setItem("ptyc_acc",JSON.stringify(A));localStorage.setItem("ptyc_me",me)}catch(e){}}
+function h(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))|0;return String(x)}
+function fresh(){return{m:0,cl:1,u:{},own:[],used:[],tot:0}}
+function f(n){return Math.floor(n).toLocaleString("ru")+" ₽"}
+function L(k){return k=="cl"?S.cl-1:(S.u[k]||0)}
+function uc(k){var u=U.find(function(x){return x[0]==k});return Math.floor(u[3]*Math.pow(u[4],L(k)))}
+function rc(o){return Math.floor(o.b*.3*(1-.1*L("rep")))}
+function inc(){return S.own.reduce(function(a,o){return a+(o.br?0:o.i*o.w/100)},0)*(1+.1*L("mult"))}
+function worth(s){return s.m+s.own.reduce(function(a,o){return a+(o.br?o.b*.1:o.b*.5*o.w/100)},0)}
+function toast(x){var t=document.getElementById("t");t.textContent=x;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(function(){t.style.display="none"},1800)}
+function phv(n,bad){var p=P.find(function(x){return x[0]==n})||P[8],ln="";if(p[5]=="fold")ln='<span class="ln" style="left:48px"></span>';if(p[5]=="tri")ln='<span class="ln" style="left:37px"></span><span class="ln" style="left:76px"></span>';
+ var cam=p[6]=="v3"?'<span class="cam v3"></span><span class="cam v3" style="top:24px"></span><span class="cam v3" style="top:40px"></span>':'<span class="cam '+p[6]+'"></span>';
+ return '<div class="pb '+p[5]+'" style="background:'+p[4]+'">'+ln+cam+(bad?'<span class="str"></span>':'')+'</div>'}
+function gen(){S.used=[];for(var k=0;k<6;k++){var p=P[Math.random()*P.length|0],w=40+(Math.random()*45|0);S.used.push({n:p[0],r:p[3],c:Math.floor(p[1]*(.25+w/200)),i:Math.floor(p[2]*.8),w:w,d:DEF[Math.random()*4|0],b:p[1]})}}
+function own(o){S.own.push({n:o.n,r:o.r,i:o.i,w:o.w,d:o.d||"",br:"",b:o.b});S.tot++;toast("Куплен "+o.n)}
+var act={
+ buyNew:function(k){var p=P[k];if(S.m<p[1])return;S.m-=p[1];own({n:p[0],r:p[3],i:p[2],w:100,b:p[1]})},
+ buyUsed:function(k){var u=S.used[k];if(!u||S.m<u.c)return;S.m-=u.c;own(u);S.used.splice(k,1)},
+ reroll:function(){if(S.m<200)return;S.m-=200;gen()},
+ fix:function(k){var o=S.own[k],c=rc(o);if(S.m<c)return;S.m-=c;o.w=100;o.br="";toast(o.n+" отремонтирован")},
+ sell:function(k){var o=S.own[k],c=Math.floor(o.b*(o.br?.1:.5*o.w/100));S.m+=c;S.own.splice(k,1);toast("Продано за "+f(c))},
+ up:function(k){var u=U.find(function(x){return x[0]==k});if(L(k)>=u[5]||S.m<uc(k))return;S.m-=uc(k);if(k=="cl")S.cl++;else S.u[k]=L(k)+1;toast(u[1]+" улучшено")},
+ tab:function(k){tab=k;window.scrollTo(0,0)},
+ login:function(reg){var n=document.getElementById("nk").value.trim(),pw=document.getElementById("pw").value;if(n.length<3){toast("Ник от 3 символов");return}if(pw.length<4){toast("Пароль от 4 символов");return}
+  if(reg){if(A[n]){toast("Ник занят");return}A[n]={p:h(pw),s:fresh()};S=A[n].s;gen()}else{if(!A[n]||A[n].p!=h(pw)){toast("Неверный ник или пароль");return}S=A[n].s}me=n;S.u=S.u||{};if(!S.used.length)gen();tab="shop";sv()},
+ logout:function(){sv();me=null;S=null;try{localStorage.removeItem("ptyc_me")}catch(e){}}
+};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var a=b.dataset.a,k=b.dataset.k;act[a](a=="tab"||a=="up"?k:a=="login"?k=="1":+k);sv();draw()});
+function bt(a,k,cost,txt,cls){return '<button class="btn '+(cls||"")+'" data-a="'+a+'" data-k="'+k+'"'+(cost!=null?' data-c="'+cost+'"'+(S.m<cost?" disabled":""):"")+'>'+txt+'</button>'}
+function hd(t){return '<div class="hd"><h2>'+t+'</h2><div class="bal">Баланс <b>'+f(S.m)+'</b></div></div>'}
+function tile(n,r,price,sub,btn,bad){return '<div><div class="ph" style="background:'+R[r][2]+'">'+phv(n,bad)+'</div><div class="pr">'+price+'</div><div class="nm">'+n+'</div><div class="rt" style="color:'+R[r][1]+'">'+R[r][0]+'</div><div class="sm">'+sub+'</div>'+btn+'</div>'}
+function draw(){var x="",nav=document.getElementById("nav");
+ if(!me){nav.style.display="none";document.getElementById("app").innerHTML='<h2 style="margin-top:40px">Phone Tycoon</h2><p class="sm">Войди или создай аккаунт. Аккаунты хранятся на этом устройстве.</p><div class="card"><input id="nk" placeholder="Ник" maxlength="16" autocomplete="username"><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn pri" data-a="login" data-k="0">Войти</button><button class="btn" data-a="login" data-k="1">Создать аккаунт</button></div>';return}
+ nav.style.display="flex";
+ if(tab=="shop"){x=hd("Магазин")+'<div class="g">'+P.map(function(p,k){return tile(p[0],p[3],f(p[1]),"Новый · +"+p[2]+" ₽/сек",bt("buyNew",k,p[1],"Купить"))}).join("")+"</div>"}
+ if(tab=="used"){x=hd("Б/у рынок")+'<div class="card row"><div class="f"><b>Обновить объявления</b><div class="sm">Новые телефоны с рук</div></div>'+bt("reroll",0,200,"200 ₽","sm2")+'</div><div class="g">'+S.used.map(function(u,k){return tile(u.n,u.r,f(u.c),u.d+" · износ "+(100-u.w)+"%",bt("buyUsed",k,u.c,"Купить"),u.d.indexOf("полоски")==0)}).join("")+"</div>"}
+ if(tab=="mine"){x=hd("Мои телефоны")+'<p class="c">Доход: +'+f(inc())+'/сек</p>';if(!S.own.length)x+='<p class="c">Пока пусто. Купи телефон в магазине.</p>';
+  S.own.forEach(function(o,k){var col=o.w>45?"#1a9e4a":"#e0245e";x+='<div class="card"><b>'+o.n+'</b> <span class="rt" style="color:'+R[o.r][1]+'">'+R[o.r][0]+'</span><div class="sm">'+(o.d?o.d+" · ":"")+'состояние '+Math.floor(o.w)+'%</div>'+(o.br?'<b style="color:#e0245e">Сломан: '+o.br+'</b>':'')+'<div class="bar"><i style="width:'+o.w+'%;background:'+col+'"></i></div><div class="row">'+bt("fix",k,rc(o),"Ремонт "+f(rc(o)))+bt("sell",k,null,"Продать")+'</div></div>'})}
+ if(tab=="click"){x=hd("Кликер")+'<h2 style="text-align:center;margin-top:24px">Кликай и получай деньги</h2><p class="c">+'+S.cl+' ₽ за клик'+(L("auto")?" · авто "+L("auto")+"/сек":"")+'</p><button class="coin" id="coin">₽</button><h2>Улучшения</h2>'+U.map(function(u){var l=L(u[0]),mx=l>=u[5];return '<div class="card row"><div class="f"><b>'+u[1]+' · ур. '+l+'</b><div class="sm">'+u[2]+'</div></div>'+bt("up",u[0],mx?1e99:uc(u[0]),mx?"MAX":f(uc(u[0])),"sm2")+'</div>'}).join("")}
+ if(tab=="top"){var L2=Object.keys(A).map(function(n){return[n,worth(A[n].s)]}).sort(function(a,b){return b[1]-a[1]});x=hd("Таблица лидеров")+'<p class="sm">Рейтинг по состоянию: деньги + стоимость телефонов. Учитываются аккаунты на этом устройстве.</p>'+L2.map(function(r,i){return '<div class="card row'+(r[0]==me?" me":"")+'"><b style="width:30px">'+(i<3?["🥇","🥈","🥉"][i]:i+1)+'</b><div class="f"><b>'+r[0].replace(/</g,"&lt;")+'</b></div><b>'+f(r[1])+'</b></div>'}).join("")}
+ if(tab=="acc"){var cnt=function(r){return S.own.filter(function(o){return o.r==r}).length};x=hd("Аккаунт")+'<div class="card" style="background:#111;color:#fff"><div class="sm">АККАУНТ</div><h2>'+me.replace(/</g,"&lt;")+'</h2><div class="sm">СОСТОЯНИЕ</div><h2>'+f(worth(S))+'</h2></div><div class="card"><b>Характеристика</b>'+Object.keys(R).map(function(r){return '<div class="row" style="margin-top:12px"><span class="f">● '+R[r][0]+'</span><b style="color:'+R[r][1]+'">'+cnt(r)+'</b></div><div class="bar" style="background:'+R[r][2]+'"><i style="width:'+Math.min(100,cnt(r)*10)+'%;background:'+R[r][1]+'"></i></div>'}).join("")+'</div><div class="card row"><span class="f">Всего куплено</span><b>'+S.tot+'</b></div>'+bt("logout",0,null,"Выйти из аккаунта")}
+ document.getElementById("app").innerHTML=x;
+ nav.innerHTML=T.map(function(t){return '<button class="'+(t[0]==tab?"on":"")+'" data-a="tab" data-k="'+t[0]+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join("");
+ var c=document.getElementById("coin");if(c)c.addEventListener("pointerdown",function(e){e.preventDefault();S.m+=S.cl;c.classList.add("p");setTimeout(function(){c.classList.remove("p")},70);refresh()})}
+function refresh(){document.querySelectorAll(".bal b").forEach(function(b){b.textContent=f(S.m)});document.querySelectorAll("[data-c]").forEach(function(b){b.disabled=S.m<+b.dataset.c})}
+setInterval(function(){if(!S)return;var brk=0;S.m+=inc()+L("auto")*S.cl;S.own.forEach(function(o){if(o.br)return;o.w=Math.max(0,o.w-.15*(1-.1*L("dur")));if(o.w<45&&Math.random()<(45-o.w)/1500*(1-.15*L("luck"))){o.br=BRK[Math.random()*4|0];brk=1;toast("💥 "+o.n+": "+o.br)}});
+ if(brk||(tab=="mine"&&++tk%3==0))draw();else refresh();if(++tk%5==0)sv()},1000);
+ld();draw();
+</script></body></html>

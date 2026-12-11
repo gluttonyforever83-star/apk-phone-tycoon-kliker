@@ -21,6 +21,8 @@ input{font:inherit;width:100%;padding:12px;border-radius:12px;border:0;backgroun
 .cam{position:absolute;top:8px;left:8px}
 .sq{width:28px;height:28px;border-radius:9px;background:rgba(0,0,0,.45)}
 .sq:before,.sq:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#111;border:1px solid #777;top:3px;left:3px}.sq:after{top:14px;left:14px}
+.rnd{width:30px;height:30px;border-radius:50%;background:#111;border:3px solid #777;left:50%;margin-left:-18px;top:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}.chips .btn{width:auto;white-space:nowrap;padding:8px 14px;margin:0}
 .v3{width:12px;height:12px;border-radius:50%;background:#111;border:2px solid #777}
 .band{left:0;right:0;top:22px;height:14px;background:#111}
 .scr{width:32px;height:26px;top:14px;left:9px;background:#9c9;border-radius:4px;border:2px solid #111}
@@ -41,7 +43,75 @@ nav button b{display:block;font-size:19px}nav .on{background:rgba(47,111,237,.13
 </style></head><body><div class="w" id="app"></div><div id="t"></div><nav id="nav"></nav>
 <script>
 var R={u:["Ультралегендарный","#e0245e","#ffe4ec"],l:["Легендарный","#e0a000","#fff4d6"],e:["Эпический","#8b44e0","#f1e6ff"],r:["Редкий","#2f6fed","#e3edff"],o:["Обычный","#888","#eceef1"]};
-var P=[["Huawei Mate XT",300000,1200,"u","#3a2a22","tri","sq"],["Samsung Galaxy Z Fold 5",160000,650,"u","#c9c3e6","fold","v3"],["iPhone 15 Pro",90000,380,"l","#8a8d8f","bar","sq"],["Samsung Galaxy S22 Ultra",50000,220,"l","#6b2737","bar","v3"],["Google Pixel 7",25000,110,"e","#e8e6df","bar","band"],["iPhone 11",12000,55,"e","#bfe3c3","bar","sq"],["Samsung Galaxy A52",5000,25,"r","#7ab8e8","bar","v3"],["Xiaomi Redmi 9A",1500,8,"o","#3c5a8c","bar","sq"],["Nokia 3310",300,2,"o","#2d4a7a","old","scr"]];
+var PHONES=[
+ {id:"nokia-3310",name:"Nokia 3310",price:300,clickPower:1,autoIncome:2,rarity:"o",color:"#2d4a7a",shape:"old",cam:"scr"},
+ {id:"tecno-spark-go",name:"Tecno Spark Go",price:2500,clickPower:1,autoIncome:11,rarity:"o",color:"#5aa0d8",shape:"bar",cam:"v3"},
+ {id:"xiaomi-redmi-9a",name:"Xiaomi Redmi 9A",price:3500,clickPower:1,autoIncome:16,rarity:"o",color:"#3c5a8c",shape:"bar",cam:"sq"},
+ {id:"poco-c65",name:"Poco C65",price:6000,clickPower:2,autoIncome:27,rarity:"o",color:"#222833",shape:"bar",cam:"v3"},
+ {id:"poco-m3",name:"Poco M3",price:7000,clickPower:2,autoIncome:32,rarity:"o",color:"#f2c200",shape:"bar",cam:"band"},
+ {id:"redmi-15",name:"Redmi 15",price:9000,clickPower:3,autoIncome:41,rarity:"o",color:"#4a5560",shape:"bar",cam:"sq"},
+ {id:"poco-m5",name:"Poco M5",price:9500,clickPower:3,autoIncome:43,rarity:"o",color:"#1b2a3a",shape:"bar",cam:"v3"},
+ {id:"poco-m3-pro-5g",name:"Poco M3 Pro 5G",price:10000,clickPower:3,autoIncome:45,rarity:"r",color:"#f2c200",shape:"bar",cam:"band"},
+ {id:"poco-m5s",name:"Poco M5s",price:11000,clickPower:4,autoIncome:50,rarity:"r",color:"#c6c9ce",shape:"bar",cam:"sq"},
+ {id:"poco-m4-pro",name:"Poco M4 Pro",price:12000,clickPower:4,autoIncome:55,rarity:"r",color:"#1f5fbf",shape:"bar",cam:"band"},
+ {id:"samsung-galaxy-a52",name:"Samsung Galaxy A52",price:13000,clickPower:4,autoIncome:59,rarity:"r",color:"#7ab8e8",shape:"bar",cam:"v3"},
+ {id:"poco-x3-nfc",name:"Poco X3 NFC",price:14000,clickPower:5,autoIncome:64,rarity:"r",color:"#3a7bd5",shape:"bar",cam:"sq"},
+ {id:"poco-m6-pro",name:"Poco M6 Pro",price:15000,clickPower:5,autoIncome:68,rarity:"r",color:"#6a3fb5",shape:"bar",cam:"sq"},
+ {id:"poco-x5",name:"Poco X5",price:16000,clickPower:5,autoIncome:73,rarity:"r",color:"#2e8b57",shape:"bar",cam:"v3"},
+ {id:"iphone-11",name:"iPhone 11",price:17000,clickPower:6,autoIncome:77,rarity:"r",color:"#bfe3c3",shape:"bar",cam:"sq"},
+ {id:"poco-x3-pro",name:"Poco X3 Pro",price:18000,clickPower:6,autoIncome:82,rarity:"r",color:"#6b4a3a",shape:"bar",cam:"sq"},
+ {id:"poco-x4-pro-5g",name:"Poco X4 Pro 5G",price:19000,clickPower:6,autoIncome:86,rarity:"r",color:"#f2c200",shape:"bar",cam:"band"},
+ {id:"pocophone-f1",name:"Pocophone F1",price:20000,clickPower:7,autoIncome:91,rarity:"r",color:"#2a4a8a",shape:"bar",cam:"band"},
+ {id:"samsung-galaxy-a54",name:"Samsung Galaxy A54",price:21000,clickPower:7,autoIncome:95,rarity:"r",color:"#b9a8e0",shape:"bar",cam:"v3"},
+ {id:"poco-x5-pro",name:"Poco X5 Pro",price:22000,clickPower:7,autoIncome:100,rarity:"r",color:"#f2c200",shape:"bar",cam:"band"},
+ {id:"poco-x6",name:"Poco X6",price:23000,clickPower:8,autoIncome:105,rarity:"r",color:"#2a6fd6",shape:"bar",cam:"sq"},
+ {id:"poco-f2-pro",name:"Poco F2 Pro",price:24000,clickPower:8,autoIncome:109,rarity:"r",color:"#8a3fd6",shape:"bar",cam:"rnd"},
+ {id:"google-pixel-7",name:"Google Pixel 7",price:25000,clickPower:8,autoIncome:114,rarity:"e",color:"#e8e6df",shape:"bar",cam:"band"},
+ {id:"poco-x6-pro",name:"Poco X6 Pro",price:27000,clickPower:9,autoIncome:123,rarity:"e",color:"#f2c200",shape:"bar",cam:"sq"},
+ {id:"poco-x7",name:"Poco X7",price:28000,clickPower:9,autoIncome:127,rarity:"e",color:"#2c6e49",shape:"bar",cam:"sq"},
+ {id:"poco-f3",name:"Poco F3",price:29000,clickPower:10,autoIncome:132,rarity:"e",color:"#4fc3f7",shape:"bar",cam:"v3"},
+ {id:"realme-gt-master-edition",name:"Realme GT Master Edition",price:30000,clickPower:10,autoIncome:136,rarity:"e",color:"#c8b48a",shape:"bar",cam:"sq"},
+ {id:"poco-x7-pro",name:"Poco X7 Pro",price:31000,clickPower:10,autoIncome:141,rarity:"e",color:"#f2c200",shape:"bar",cam:"sq"},
+ {id:"iphone-12",name:"iPhone 12",price:32000,clickPower:11,autoIncome:145,rarity:"e",color:"#2f5c8f",shape:"bar",cam:"sq"},
+ {id:"poco-f4",name:"Poco F4",price:33000,clickPower:11,autoIncome:150,rarity:"e",color:"#2a8f6a",shape:"bar",cam:"sq"},
+ {id:"realme-gt-5g",name:"Realme GT 5G",price:34000,clickPower:11,autoIncome:155,rarity:"e",color:"#f2c200",shape:"bar",cam:"sq"},
+ {id:"poco-f4-gt",name:"Poco F4 GT",price:36000,clickPower:12,autoIncome:164,rarity:"e",color:"#f2c200",shape:"bar",cam:"sq"},
+ {id:"poco-f5",name:"Poco F5",price:37000,clickPower:12,autoIncome:168,rarity:"e",color:"#3d9ee0",shape:"bar",cam:"v3"},
+ {id:"samsung-galaxy-s21",name:"Samsung Galaxy S21",price:38000,clickPower:13,autoIncome:173,rarity:"e",color:"#6d5a8c",shape:"bar",cam:"sq"},
+ {id:"iphone-13",name:"iPhone 13",price:42000,clickPower:14,autoIncome:191,rarity:"e",color:"#e05a6a",shape:"bar",cam:"sq"},
+ {id:"poco-f5-pro",name:"Poco F5 Pro",price:44000,clickPower:15,autoIncome:200,rarity:"e",color:"#ececec",shape:"bar",cam:"sq"},
+ {id:"poco-f6",name:"Poco F6",price:45000,clickPower:15,autoIncome:205,rarity:"e",color:"#3a7a5a",shape:"bar",cam:"v3"},
+ {id:"xiaomi-11t-pro",name:"Xiaomi 11T Pro",price:46000,clickPower:15,autoIncome:209,rarity:"e",color:"#4a6fa5",shape:"bar",cam:"sq"},
+ {id:"samsung-galaxy-s22",name:"Samsung Galaxy S22",price:47000,clickPower:16,autoIncome:214,rarity:"e",color:"#d7c8b4",shape:"bar",cam:"v3"},
+ {id:"google-pixel-8-pro",name:"Google Pixel 8 Pro",price:52000,clickPower:17,autoIncome:236,rarity:"e",color:"#a8d8e8",shape:"bar",cam:"band"},
+ {id:"poco-f6-pro",name:"Poco F6 Pro",price:54000,clickPower:18,autoIncome:245,rarity:"e",color:"#e8e8e8",shape:"bar",cam:"sq"},
+ {id:"xiaomi-12",name:"Xiaomi 12",price:55000,clickPower:18,autoIncome:250,rarity:"e",color:"#6a8fd8",shape:"bar",cam:"sq"},
+ {id:"poco-f7-pro",name:"Poco F7 Pro",price:56000,clickPower:19,autoIncome:255,rarity:"e",color:"#b0b8c0",shape:"bar",cam:"rnd"},
+ {id:"samsung-galaxy-s22-ultra",name:"Samsung Galaxy S22 Ultra",price:58000,clickPower:19,autoIncome:264,rarity:"e",color:"#6b2737",shape:"bar",cam:"v3"},
+ {id:"iphone-14",name:"iPhone 14",price:60000,clickPower:20,autoIncome:273,rarity:"e",color:"#b0c8e8",shape:"bar",cam:"sq"},
+ {id:"oneplus-12",name:"OnePlus 12",price:62000,clickPower:21,autoIncome:282,rarity:"e",color:"#2e6b4f",shape:"bar",cam:"rnd"},
+ {id:"poco-f7-ultra",name:"Poco F7 Ultra",price:68000,clickPower:23,autoIncome:309,rarity:"e",color:"#f2c200",shape:"bar",cam:"rnd"},
+ {id:"xiaomi-12-pro",name:"Xiaomi 12 Pro",price:70000,clickPower:23,autoIncome:318,rarity:"l",color:"#2a2f3a",shape:"bar",cam:"sq"},
+ {id:"xiaomi-11-ultra",name:"Xiaomi 11 Ultra",price:72000,clickPower:24,autoIncome:327,rarity:"l",color:"#e8e8e8",shape:"bar",cam:"sq"},
+ {id:"samsung-galaxy-s23",name:"Samsung Galaxy S23",price:73000,clickPower:24,autoIncome:332,rarity:"l",color:"#e8dcc8",shape:"bar",cam:"v3"},
+ {id:"xiaomi-13",name:"Xiaomi 13",price:74000,clickPower:25,autoIncome:336,rarity:"l",color:"#a8c8b0",shape:"bar",cam:"sq"},
+ {id:"iphone-15",name:"iPhone 15",price:78000,clickPower:26,autoIncome:355,rarity:"l",color:"#f4c6d0",shape:"bar",cam:"sq"},
+ {id:"xiaomi-14",name:"Xiaomi 14",price:82000,clickPower:27,autoIncome:373,rarity:"l",color:"#e8f0e8",shape:"bar",cam:"sq"},
+ {id:"xiaomi-13-pro",name:"Xiaomi 13 Pro",price:85000,clickPower:28,autoIncome:386,rarity:"l",color:"#2a2a2a",shape:"bar",cam:"rnd"},
+ {id:"samsung-galaxy-s24",name:"Samsung Galaxy S24",price:86000,clickPower:29,autoIncome:391,rarity:"l",color:"#b8a8d8",shape:"bar",cam:"v3"},
+ {id:"xiaomi-15",name:"Xiaomi 15",price:92000,clickPower:31,autoIncome:418,rarity:"l",color:"#9ab0c8",shape:"bar",cam:"sq"},
+ {id:"iphone-15-pro",name:"iPhone 15 Pro",price:95000,clickPower:32,autoIncome:432,rarity:"l",color:"#8a8d8f",shape:"bar",cam:"sq"},
+ {id:"xiaomi-14-pro",name:"Xiaomi 14 Pro",price:98000,clickPower:33,autoIncome:445,rarity:"l",color:"#2a3a5a",shape:"bar",cam:"sq"},
+ {id:"xiaomi-13-ultra",name:"Xiaomi 13 Ultra",price:110000,clickPower:37,autoIncome:500,rarity:"l",color:"#3a4a3a",shape:"bar",cam:"rnd"},
+ {id:"xiaomi-15-pro",name:"Xiaomi 15 Pro",price:112000,clickPower:37,autoIncome:509,rarity:"l",color:"#5a6470",shape:"bar",cam:"rnd"},
+ {id:"samsung-galaxy-s24-ultra",name:"Samsung Galaxy S24 Ultra",price:115000,clickPower:38,autoIncome:523,rarity:"l",color:"#5a5f64",shape:"bar",cam:"v3"},
+ {id:"xiaomi-14-ultra",name:"Xiaomi 14 Ultra",price:125000,clickPower:42,autoIncome:568,rarity:"l",color:"#f2f2f2",shape:"bar",cam:"rnd"},
+ {id:"samsung-galaxy-z-fold-5",name:"Samsung Galaxy Z Fold 5",price:160000,clickPower:53,autoIncome:727,rarity:"u",color:"#c9c3e6",shape:"fold",cam:"v3"},
+ {id:"huawei-mate-xt",name:"Huawei Mate XT",price:300000,clickPower:100,autoIncome:1364,rarity:"u",color:"#3a2a22",shape:"tri",cam:"sq"}
+];
+// адаптер к старому формату: [name, price, autoIncome, rarity, color, shape, cam, clickPower, id]
+var P=PHONES.map(function(o){return[o.name,o.price,o.autoIncome,o.rarity,o.color,o.shape,o.cam,o.clickPower,o.id]});
+var flt="all";
 var U=[["cl","Сила клика","+1 ₽ за клик",50,1.5,99],["auto","Автокликер","+1 клик в секунду",400,1.7,50],["mult","Бизнес-план","+10% к доходу телефонов",2000,1.9,20],["dur","Защитные чехлы","−10% к скорости износа",1500,2,5],["rep","Свой сервис","−10% к цене ремонта",1000,2,5],["luck","Диагностика","−15% к шансу поломки",3000,2.2,5]];
 var DEF=["полоски на экране","разбитое стекло","выгорание экрана","потёртый корпус"],BRK=["умер аккумулятор","отвал процессора","сгорел контроллер питания","отвал модема"];
 var T=[["shop","🏪","Магазин"],["used","♻️","Б/у"],["mine","💼","Мои"],["click","👆","Кликер"],["top","🏆","Топ"],["acc","👤","Аккаунт"]];
@@ -54,12 +124,14 @@ function f(n){return Math.floor(n).toLocaleString("ru")+" ₽"}
 function L(k){return k=="cl"?S.cl-1:(S.u[k]||0)}
 function uc(k){var u=U.find(function(x){return x[0]==k});return Math.floor(u[3]*Math.pow(u[4],L(k)))}
 function rc(o){return Math.floor(o.b*.3*(1-.1*L("rep")))}
+function cp(){return S.own.reduce(function(a,o){if(o.br)return a;var p=P.find(function(x){return x[0]==o.n});return a+(p?p[7]:0)*o.w/100},0)}
+function clk(){return S.cl+Math.floor(cp())}
 function inc(){return S.own.reduce(function(a,o){return a+(o.br?0:o.i*o.w/100)},0)*(1+.1*L("mult"))}
 function worth(s){return s.m+s.own.reduce(function(a,o){return a+(o.br?o.b*.1:o.b*.5*o.w/100)},0)}
 function toast(x){var t=document.getElementById("t");t.textContent=x;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(function(){t.style.display="none"},1800)}
-function phv(n,bad){var p=P.find(function(x){return x[0]==n})||P[8],ln="";if(p[5]=="fold")ln='<span class="ln" style="left:48px"></span>';if(p[5]=="tri")ln='<span class="ln" style="left:37px"></span><span class="ln" style="left:76px"></span>';
+function phv(n,bad){var p=P.find(function(x){return x[0]==n})||P[0],ln="";if(p[5]=="fold")ln='<span class="ln" style="left:48px"></span>';if(p[5]=="tri")ln='<span class="ln" style="left:37px"></span><span class="ln" style="left:76px"></span>';
  var cam=p[6]=="v3"?'<span class="cam v3"></span><span class="cam v3" style="top:24px"></span><span class="cam v3" style="top:40px"></span>':'<span class="cam '+p[6]+'"></span>';
- return '<div class="pb '+p[5]+'" style="background:'+p[4]+'">'+ln+cam+(bad?'<span class="str"></span>':'')+'</div>'}
+ return '<div class="pb '+(p[5]=="bar"?"std":p[5])+'" style="background:'+p[4]+'">'+ln+cam+(bad?'<span class="str"></span>':'')+'</div>'}
 function gen(){S.used=[];for(var k=0;k<6;k++){var p=P[Math.random()*P.length|0],w=40+(Math.random()*45|0);S.used.push({n:p[0],r:p[3],c:Math.floor(p[1]*(.25+w/200)),i:Math.floor(p[2]*.8),w:w,d:DEF[Math.random()*4|0],b:p[1]})}}
 function own(o){S.own.push({n:o.n,r:o.r,i:o.i,w:o.w,d:o.d||"",br:"",b:o.b});S.tot++;toast("Куплен "+o.n)}
 var act={
@@ -69,30 +141,31 @@ var act={
  fix:function(k){var o=S.own[k],c=rc(o);if(S.m<c)return;S.m-=c;o.w=100;o.br="";toast(o.n+" отремонтирован")},
  sell:function(k){var o=S.own[k],c=Math.floor(o.b*(o.br?.1:.5*o.w/100));S.m+=c;S.own.splice(k,1);toast("Продано за "+f(c))},
  up:function(k){var u=U.find(function(x){return x[0]==k});if(L(k)>=u[5]||S.m<uc(k))return;S.m-=uc(k);if(k=="cl")S.cl++;else S.u[k]=L(k)+1;toast(u[1]+" улучшено")},
+ flt:function(k){flt=k},
  tab:function(k){tab=k;window.scrollTo(0,0)},
  login:function(reg){var n=document.getElementById("nk").value.trim(),pw=document.getElementById("pw").value;if(n.length<3){toast("Ник от 3 символов");return}if(pw.length<4){toast("Пароль от 4 символов");return}
   if(reg){if(A[n]){toast("Ник занят");return}A[n]={p:h(pw),s:fresh()};S=A[n].s;gen()}else{if(!A[n]||A[n].p!=h(pw)){toast("Неверный ник или пароль");return}S=A[n].s}me=n;S.u=S.u||{};if(!S.used.length)gen();tab="shop";sv()},
  logout:function(){sv();me=null;S=null;try{localStorage.removeItem("ptyc_me")}catch(e){}}
 };
-document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var a=b.dataset.a,k=b.dataset.k;act[a](a=="tab"||a=="up"?k:a=="login"?k=="1":+k);sv();draw()});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var a=b.dataset.a,k=b.dataset.k;act[a](a=="tab"||a=="up"||a=="flt"?k:a=="login"?k=="1":+k);sv();draw()});
 function bt(a,k,cost,txt,cls){return '<button class="btn '+(cls||"")+'" data-a="'+a+'" data-k="'+k+'"'+(cost!=null?' data-c="'+cost+'"'+(S.m<cost?" disabled":""):"")+'>'+txt+'</button>'}
 function hd(t){return '<div class="hd"><h2>'+t+'</h2><div class="bal">Баланс <b>'+f(S.m)+'</b></div></div>'}
 function tile(n,r,price,sub,btn,bad){return '<div><div class="ph" style="background:'+R[r][2]+'">'+phv(n,bad)+'</div><div class="pr">'+price+'</div><div class="nm">'+n+'</div><div class="rt" style="color:'+R[r][1]+'">'+R[r][0]+'</div><div class="sm">'+sub+'</div>'+btn+'</div>'}
 function draw(){var x="",nav=document.getElementById("nav");
  if(!me){nav.style.display="none";document.getElementById("app").innerHTML='<h2 style="margin-top:40px">Phone Tycoon</h2><p class="sm">Войди или создай аккаунт. Аккаунты хранятся на этом устройстве.</p><div class="card"><input id="nk" placeholder="Ник" maxlength="16" autocomplete="username"><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn pri" data-a="login" data-k="0">Войти</button><button class="btn" data-a="login" data-k="1">Создать аккаунт</button></div>';return}
  nav.style.display="flex";
- if(tab=="shop"){x=hd("Магазин")+'<div class="g">'+P.map(function(p,k){return tile(p[0],p[3],f(p[1]),"Новый · +"+p[2]+" ₽/сек",bt("buyNew",k,p[1],"Купить"))}).join("")+"</div>"}
+ if(tab=="shop"){x=hd("Магазин")+'<div class="chips">'+[["all","Все"]].concat(Object.keys(R).reverse().map(function(r){return[r,R[r][0]]})).map(function(c){return bt("flt",c[0],null,c[1],c[0]==flt?"pri":"")}).join("")+'</div><div class="g">'+P.map(function(p,k){return flt!="all"&&p[3]!=flt?"":tile(p[0],p[3],f(p[1]),"+"+p[2]+" ₽/сек · +"+p[7]+" ₽/клик",bt("buyNew",k,p[1],"Купить"))}).join("")+"</div>"}
  if(tab=="used"){x=hd("Б/у рынок")+'<div class="card row"><div class="f"><b>Обновить объявления</b><div class="sm">Новые телефоны с рук</div></div>'+bt("reroll",0,200,"200 ₽","sm2")+'</div><div class="g">'+S.used.map(function(u,k){return tile(u.n,u.r,f(u.c),u.d+" · износ "+(100-u.w)+"%",bt("buyUsed",k,u.c,"Купить"),u.d.indexOf("полоски")==0)}).join("")+"</div>"}
  if(tab=="mine"){x=hd("Мои телефоны")+'<p class="c">Доход: +'+f(inc())+'/сек</p>';if(!S.own.length)x+='<p class="c">Пока пусто. Купи телефон в магазине.</p>';
   S.own.forEach(function(o,k){var col=o.w>45?"#1a9e4a":"#e0245e";x+='<div class="card"><b>'+o.n+'</b> <span class="rt" style="color:'+R[o.r][1]+'">'+R[o.r][0]+'</span><div class="sm">'+(o.d?o.d+" · ":"")+'состояние '+Math.floor(o.w)+'%</div>'+(o.br?'<b style="color:#e0245e">Сломан: '+o.br+'</b>':'')+'<div class="bar"><i style="width:'+o.w+'%;background:'+col+'"></i></div><div class="row">'+bt("fix",k,rc(o),"Ремонт "+f(rc(o)))+bt("sell",k,null,"Продать")+'</div></div>'})}
- if(tab=="click"){x=hd("Кликер")+'<h2 style="text-align:center;margin-top:24px">Кликай и получай деньги</h2><p class="c">+'+S.cl+' ₽ за клик'+(L("auto")?" · авто "+L("auto")+"/сек":"")+'</p><button class="coin" id="coin">₽</button><h2>Улучшения</h2>'+U.map(function(u){var l=L(u[0]),mx=l>=u[5];return '<div class="card row"><div class="f"><b>'+u[1]+' · ур. '+l+'</b><div class="sm">'+u[2]+'</div></div>'+bt("up",u[0],mx?1e99:uc(u[0]),mx?"MAX":f(uc(u[0])),"sm2")+'</div>'}).join("")}
+ if(tab=="click"){x=hd("Кликер")+'<h2 style="text-align:center;margin-top:24px">Кликай и получай деньги</h2><p class="c">+'+clk()+' ₽ за клик'+(L("auto")?" · авто "+L("auto")+"/сек":"")+'</p><button class="coin" id="coin">₽</button><h2>Улучшения</h2>'+U.map(function(u){var l=L(u[0]),mx=l>=u[5];return '<div class="card row"><div class="f"><b>'+u[1]+' · ур. '+l+'</b><div class="sm">'+u[2]+'</div></div>'+bt("up",u[0],mx?1e99:uc(u[0]),mx?"MAX":f(uc(u[0])),"sm2")+'</div>'}).join("")}
  if(tab=="top"){var L2=Object.keys(A).map(function(n){return[n,worth(A[n].s)]}).sort(function(a,b){return b[1]-a[1]});x=hd("Таблица лидеров")+'<p class="sm">Рейтинг по состоянию: деньги + стоимость телефонов. Учитываются аккаунты на этом устройстве.</p>'+L2.map(function(r,i){return '<div class="card row'+(r[0]==me?" me":"")+'"><b style="width:30px">'+(i<3?["🥇","🥈","🥉"][i]:i+1)+'</b><div class="f"><b>'+r[0].replace(/</g,"&lt;")+'</b></div><b>'+f(r[1])+'</b></div>'}).join("")}
  if(tab=="acc"){var cnt=function(r){return S.own.filter(function(o){return o.r==r}).length};x=hd("Аккаунт")+'<div class="card" style="background:#111;color:#fff"><div class="sm">АККАУНТ</div><h2>'+me.replace(/</g,"&lt;")+'</h2><div class="sm">СОСТОЯНИЕ</div><h2>'+f(worth(S))+'</h2></div><div class="card"><b>Характеристика</b>'+Object.keys(R).map(function(r){return '<div class="row" style="margin-top:12px"><span class="f">● '+R[r][0]+'</span><b style="color:'+R[r][1]+'">'+cnt(r)+'</b></div><div class="bar" style="background:'+R[r][2]+'"><i style="width:'+Math.min(100,cnt(r)*10)+'%;background:'+R[r][1]+'"></i></div>'}).join("")+'</div><div class="card row"><span class="f">Всего куплено</span><b>'+S.tot+'</b></div>'+bt("logout",0,null,"Выйти из аккаунта")}
  document.getElementById("app").innerHTML=x;
  nav.innerHTML=T.map(function(t){return '<button class="'+(t[0]==tab?"on":"")+'" data-a="tab" data-k="'+t[0]+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join("");
- var c=document.getElementById("coin");if(c)c.addEventListener("pointerdown",function(e){e.preventDefault();S.m+=S.cl;c.classList.add("p");setTimeout(function(){c.classList.remove("p")},70);refresh()})}
+ var c=document.getElementById("coin");if(c)c.addEventListener("pointerdown",function(e){e.preventDefault();S.m+=clk();c.classList.add("p");setTimeout(function(){c.classList.remove("p")},70);refresh()})}
 function refresh(){document.querySelectorAll(".bal b").forEach(function(b){b.textContent=f(S.m)});document.querySelectorAll("[data-c]").forEach(function(b){b.disabled=S.m<+b.dataset.c})}
-setInterval(function(){if(!S)return;var brk=0;S.m+=inc()+L("auto")*S.cl;S.own.forEach(function(o){if(o.br)return;o.w=Math.max(0,o.w-.15*(1-.1*L("dur")));if(o.w<45&&Math.random()<(45-o.w)/1500*(1-.15*L("luck"))){o.br=BRK[Math.random()*4|0];brk=1;toast("💥 "+o.n+": "+o.br)}});
+setInterval(function(){if(!S)return;var brk=0;S.m+=inc()+L("auto")*clk();S.own.forEach(function(o){if(o.br)return;o.w=Math.max(0,o.w-.15*(1-.1*L("dur")));if(o.w<45&&Math.random()<(45-o.w)/1500*(1-.15*L("luck"))){o.br=BRK[Math.random()*4|0];brk=1;toast("💥 "+o.n+": "+o.br)}});
  if(brk||(tab=="mine"&&++tk%3==0))draw();else refresh();if(++tk%5==0)sv()},1000);
 ld();draw();
 </script></body></html>
